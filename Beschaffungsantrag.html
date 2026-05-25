@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beschaffungsantrag – Danko</title>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>emailjs.init('cMnfaDnu1fhBAsgs8');</script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap');
+  :root{
+    --brand:#111;--brand-light:#2A2A2A;--accent:#CC0000;--accent-light:#FF2222;
+    --dark:#111;--mid:#333;--gray:#666;--border:#DDD;--bg:#F5F5F5;--white:#FFF;
+    --green:#2A7A46;--green-bg:#EBF7EF;--red:#CC0000;--red-bg:#FDECEA;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--dark);min-height:100vh}
+  header{background:#fff;color:#111;padding:0 24px;height:62px;display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid var(--accent)}
+  .logo span{font-family:'DM Sans',sans-serif;font-size:15px;font-weight:900;letter-spacing:1px;color:#111;line-height:1.1}
+  .header-sub{font-size:12px;color:#666;font-family:'DM Mono',monospace}
+  main{max-width:680px;margin:0 auto;padding:28px 18px 72px}
+  .page-title{font-size:26px;font-weight:700;letter-spacing:-.6px;margin-bottom:4px}
+  .page-sub{color:var(--gray);font-size:14px;margin-bottom:28px}
+  .card{background:var(--white);border-radius:14px;border:1px solid var(--border);overflow:hidden;margin-bottom:14px}
+  .card-header{background:var(--brand);color:#fff;padding:12px 18px;font-size:12px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+  .step-num{width:20px;height:20px;background:var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0}
+  .card-body{padding:18px}
+  .segment-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .seg-btn{border:2px solid var(--border);background:var(--bg);border-radius:12px;padding:14px 12px;cursor:pointer;text-align:left;display:flex;align-items:center;gap:10px;transition:all .14s;width:100%}
+  .seg-btn:hover{border-color:var(--accent-light);background:#FFF0F0}
+  .seg-btn.active{border-color:var(--accent);background:#FDECEA}
+  .seg-icon{font-size:22px;width:32px;text-align:center;flex-shrink:0}
+  .seg-label{font-weight:600;font-size:14px;line-height:1.2}
+  .seg-mail{font-size:11px;color:var(--gray);font-family:'DM Mono',monospace;margin-top:2px}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+  .form-row.full{grid-template-columns:1fr}
+  .field{display:flex;flex-direction:column;gap:5px}
+  label{font-size:11px;font-weight:700;color:var(--mid);text-transform:uppercase;letter-spacing:.5px}
+  input,select,textarea{font-family:'DM Sans',sans-serif;font-size:15px;border:1.5px solid var(--border);border-radius:9px;padding:10px 13px;background:var(--bg);color:var(--dark);transition:border-color .13s;width:100%}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);background:#fff}
+  textarea{resize:vertical;min-height:88px}
+  .prio-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .prio-btn{border:2px solid var(--border);background:var(--bg);border-radius:9px;padding:10px 6px;cursor:pointer;text-align:center;font-size:13px;font-weight:600;transition:all .13s;user-select:none}
+  .prio-btn[data-prio="normal"].active{border-color:var(--green);background:var(--green-bg);color:var(--green)}
+  .prio-btn[data-prio="dringend"].active{border-color:#C07A0A;background:#FEF5E4;color:#A06000}
+  .prio-btn[data-prio="sofort"].active{border-color:var(--red);background:var(--red-bg);color:var(--red)}
+  .antrag-nr{font-family:'DM Mono',monospace;font-size:11px;color:var(--gray);text-align:right;margin-top:-20px;margin-bottom:22px}
+  .btn-submit{width:100%;background:var(--accent);color:#fff;border:none;border-radius:12px;padding:15px;font-family:'DM Sans',sans-serif;font-size:16px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:background .13s;letter-spacing:-.2px}
+  .btn-submit:hover{background:var(--accent-light)}
+  .btn-submit:disabled{background:#aaa;cursor:not-allowed}
+  .info-hint{margin-top:10px;background:#F5F5F5;border:1.5px solid #CCC;border-radius:9px;padding:10px 13px;font-size:13px;color:#111;line-height:1.5}
+  .screen{display:none;background:#fff;border-radius:14px;border:1px solid var(--border);padding:40px 28px;text-align:center}
+  .screen-icon{font-size:52px;margin-bottom:14px}
+  .screen-title{font-size:22px;font-weight:700;letter-spacing:-.4px;margin-bottom:8px}
+  .screen-sub{color:var(--gray);font-size:14px;margin-bottom:22px;line-height:1.5}
+  .detail-box{background:var(--bg);border-radius:10px;padding:14px 16px;text-align:left;font-size:14px;line-height:1.9;margin-bottom:22px}
+  .detail-box strong{color:var(--accent)}
+  .btn-secondary{background:var(--brand);color:#fff;border:none;border-radius:9px;padding:11px 26px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;cursor:pointer;margin:4px}
+  .btn-approve{background:var(--green);color:#fff;border:none;border-radius:9px;padding:13px 26px;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:700;cursor:pointer;margin:5px}
+  .btn-reject{background:var(--red);color:#fff;border:none;border-radius:9px;padding:13px 26px;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:700;cursor:pointer;margin:5px}
+  .status-pill{display:inline-block;padding:4px 12px;border-radius:99px;font-size:12px;font-weight:700;letter-spacing:.3px;margin-bottom:10px}
+  .pill-pending{background:#FEF5E4;color:#A06000}
+  .pill-approved{background:var(--green-bg);color:var(--green)}
+  .pill-rejected{background:var(--red-bg);color:var(--red)}
+  .rejection-area{margin:14px 0;text-align:left}
+  @media(max-width:460px){.segment-grid{grid-template-columns:1fr}.form-row{grid-template-columns:1fr}.prio-row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">
+    <span style="font-family:'DM Sans',sans-serif;font-size:15px;font-weight:900;letter-spacing:1px;color:#111;line-height:1.1">
+      FLEISCHHANDEL<br>
+      <span style="font-size:19px">DANKO AG</span>
+      <span style="font-family:Georgia,serif;font-style:italic;font-weight:400;font-size:12px;color:#666"> by Danko Group</span>
+    </span>
+  </div>
+  <div class="header-sub">Beschaffungsantrag</div>
+</header>
+<main>
+  <div id="view-form">
+    <div class="page-title">Neuer Antrag</div>
+    <div class="page-sub">Fülle das Formular aus – der Freigeber erhält automatisch eine E-Mail.</div>
+    <div class="antrag-nr" id="antrag-nr-label"></div>
+    <div class="card">
+      <div class="card-header"><span class="step-num">1</span>Bereich / Segment</div>
+      <div class="card-body"><div class="segment-grid" id="seg-grid"></div></div>
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="step-num">2</span>Was wird gebraucht?</div>
+      <div class="card-body">
+        <div class="form-row full"><div class="field"><label>Bezeichnung / Artikel *</label><input type="text" id="f-artikel" placeholder="z.B. Kühltheke 200cm, Reinigungsmittel XY …"></div></div>
+        <div class="form-row">
+          <div class="field"><label>Menge *</label><input type="number" id="f-menge" value="1" min="1"></div>
+          <div class="field"><label>Einheit</label><select id="f-einheit"><option>Stück</option><option>Meter</option><option>Liter</option><option>Kilogramm</option><option>Packung</option><option>Karton</option><option>Palette</option></select></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label>Geschätzter Preis (CHF)</label><input type="number" id="f-preis" placeholder="0.00" step="0.01" min="0"></div>
+          <div class="field"><label>Lieferant / Bezugsquelle</label><input type="text" id="f-lieferant" placeholder="z.B. Transgourmet, IKEA …"></div>
+        </div>
+        <div class="form-row full"><div class="field"><label>Begründung / Verwendungszweck *</label><textarea id="f-begruendung" placeholder="Wofür wird der Artikel gebraucht?"></textarea></div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="step-num">3</span>Dringlichkeit</div>
+      <div class="card-body">
+        <div class="prio-row">
+          <div class="prio-btn active" data-prio="normal" onclick="setPrio(this)">🟢 Normal</div>
+          <div class="prio-btn" data-prio="dringend" onclick="setPrio(this)">🟡 Dringend</div>
+          <div class="prio-btn" data-prio="sofort" onclick="setPrio(this)">🔴 Sofort</div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="step-num">4</span>Antragsteller</div>
+      <div class="card-body">
+        <div class="form-row">
+          <div class="field"><label>Name *</label><input type="text" id="f-name" placeholder="Vor- und Nachname"></div>
+          <div class="field"><label>Deine E-Mail (für Rückmeldung)</label><input type="email" id="f-email" placeholder="name@danko.ch"></div>
+        </div>
+        <div class="form-row full" style="margin-top:10px">
+          <div class="field"><label>Standort / Abteilung</label><input type="text" id="f-standort" placeholder="z.B. Zürich, Catering-Team …"></div>
+        </div>
+      </div>
+    </div>
+    <button class="btn-submit" id="btn-absenden" onclick="absenden()">📨 &nbsp;Antrag absenden</button>
+    <div class="info-hint">ℹ️ Der Freigeber erhält eine E-Mail mit einem <strong>Link zum Genehmigen oder Ablehnen</strong>. Du bekommst die Antwort per E-Mail zurück.</div>
+  </div>
+
+  <div id="view-sent" class="screen">
+    <div class="screen-icon">📬</div>
+    <div class="screen-title">Antrag abgesendet!</div>
+    <div class="screen-sub">Der Freigeber wurde informiert. Du erhältst eine Rückmeldung per E-Mail.</div>
+    <div class="detail-box" id="sent-details"></div>
+    <button class="btn-secondary" onclick="neuerAntrag()">+ Neuer Antrag</button>
+  </div>
+
+  <div id="view-freigabe" class="screen">
+    <div class="screen-icon">🔐</div>
+    <div class="status-pill pill-pending" id="freigabe-pill">⏳ Ausstehend</div>
+    <div class="screen-title">Beschaffungsantrag</div>
+    <div class="screen-sub" id="freigabe-sub">Bitte prüfe den Antrag und erteile oder verweigere die Freigabe.</div>
+    <div class="detail-box" id="freigabe-details"></div>
+    <div id="freigabe-actions">
+      <div class="rejection-area" id="rejection-area" style="display:none">
+        <label style="font-size:12px;font-weight:700;color:var(--mid);text-transform:uppercase;letter-spacing:.5px">Ablehnungsgrund (optional)</label>
+        <textarea id="rejection-reason" placeholder="Begründung für die Ablehnung …" style="margin-top:6px;width:100%"></textarea>
+      </div>
+      <br>
+      <button class="btn-approve" onclick="freigabe('genehmigt')">✅ &nbsp;Genehmigen</button>
+      <button class="btn-reject" id="btn-ablehnen" onclick="showRejectArea()">❌ &nbsp;Ablehnen</button>
+      <div id="reject-confirm" style="display:none;margin-top:10px">
+        <button class="btn-reject" onclick="freigabe('abgelehnt')">Ablehnung bestätigen</button>
+      </div>
+    </div>
+    <div id="freigabe-done" style="display:none;margin-top:12px">
+      <div class="screen-sub" id="freigabe-done-msg"></div>
+    </div>
+  </div>
+</main>
+
+<script>
+  var EJS_SERVICE  = 'service_aaxeais';
+  var EJS_TEMPLATE = 'template_dnj107n';
+
+  var SEGMENTE = [
+    {id:'infrastruktur', label:'Infrastruktur', icon:'🏗️', email:'daniel.danko@danko.ch'},
+    {id:'fleischhandel',  label:'Fleischhandel',  icon:'🥩', email:'mia.rast@danko.ch'},
+    {id:'catering',       label:'Catering',        icon:'🍽️', email:'marina.sutter@danko-catering.ch'},
+    {id:'allgemein',      label:'Allgemein',        icon:'📋', email:'mia.rast@danko.ch'}
+  ];
+
+  var BASE_URL = window.location.href.split('?')[0];
+  var aktivesSegment = null, aktivePrio = 'normal', antragData = null;
+
+  function pad(n){ return String(n).padStart(2,'0'); }
+  function genId(){
+    var d = new Date();
+    return 'ANT-'+d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'-'+(Math.floor(Math.random()*9000)+1000);
+  }
+  function v(id){ var el=document.getElementById(id); return el?el.value.trim():''; }
+
+  function emailSend(to, subject, html){
+    return emailjs.send(EJS_SERVICE, EJS_TEMPLATE, {
+      to_email:     to,
+      subject:      subject,
+      message_html: html
+    });
+  }
+
+  function tabellenZeile(label, wert, last){
+    var border = last ? '' : 'border-bottom:1px solid #eee;';
+    return '<tr>'+
+      '<td style="padding:10px 16px;'+border+'color:#666;font-size:12px;font-weight:700;text-transform:uppercase;width:40%">'+label+'</td>'+
+      '<td style="padding:10px 16px;'+border+'">'+wert+'</td>'+
+      '</tr>';
+  }
+
+  function init(){
+    var id = genId();
+    document.getElementById('antrag-nr-label').textContent = 'Antrag-Nr.: '+id;
+    window._antragId = id;
+    var grid = document.getElementById('seg-grid');
+    grid.innerHTML = SEGMENTE.map(function(s){
+      return '<button class="seg-btn" onclick="selectSeg(\''+s.id+'\')" data-id="'+s.id+'">'+
+        '<span class="seg-icon">'+s.icon+'</span>'+
+        '<div><div class="seg-label">'+s.label+'</div>'+
+        '<div class="seg-mail">'+s.email+'</div></div></button>';
+    }).join('');
+    var params = new URLSearchParams(window.location.search);
+    if(params.get('action')==='freigabe') loadFreigabeView(params);
+  }
+
+  function selectSeg(id){
+    aktivesSegment = SEGMENTE.find(function(s){ return s.id===id; });
+    document.querySelectorAll('.seg-btn').forEach(function(b){
+      b.classList.toggle('active', b.dataset.id===id);
+    });
+  }
+
+  function setPrio(el){
+    document.querySelectorAll('.prio-btn').forEach(function(b){ b.classList.remove('active'); });
+    el.classList.add('active');
+    aktivePrio = el.dataset.prio;
+  }
+
+  function absenden(){
+    if(!aktivesSegment){ alert('Bitte Segment wählen.'); return; }
+    var artikel=v('f-artikel'), menge=v('f-menge')||'1', einheit=v('f-einheit'),
+        preis=v('f-preis'), lieferant=v('f-lieferant'), begruendung=v('f-begruendung'),
+        name=v('f-name'), email=v('f-email'), standort=v('f-standort');
+    if(!artikel){ alert('Bitte Artikel angeben.'); return; }
+    if(!begruendung){ alert('Bitte Begründung angeben.'); return; }
+    if(!name){ alert('Bitte Namen angeben.'); return; }
+
+    var id    = window._antragId;
+    var datum = new Date().toLocaleDateString('de-CH',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+    var prioMap = {normal:'🟢 Normal',dringend:'🟡 Dringend',sofort:'🔴 SOFORT'};
+    var prioText = prioMap[aktivePrio];
+
+    var tokenData = {id:id,artikel:artikel,menge:menge,einheit:einheit,preis:preis,
+      lieferant:lieferant,begruendung:begruendung,name:name,email:email,standort:standort,
+      segment:aktivesSegment.label,segIcon:aktivesSegment.icon,
+      segEmail:aktivesSegment.email,prio:aktivePrio,prioText:prioText,datum:datum};
+    var token = btoa(encodeURIComponent(JSON.stringify(tokenData)));
+    var freigabeLink = BASE_URL+'?action=freigabe&token='+token;
+    antragData = tokenData;
+
+    // ── E-Mail an FREIGEBER (mit Button) ──────────────────────────
+    var subjFreigeber = '[Freigabe nötig] Beschaffungsantrag '+id+' – '+artikel;
+    var htmlFreigeber =
+      '<div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto">'+
+      '<div style="background:#111;padding:16px 24px;border-radius:8px 8px 0 0">'+
+      '<h2 style="color:#fff;margin:0;font-size:18px">📋 Danko – Beschaffungsantrag</h2></div>'+
+      '<div style="background:#f5f5f5;padding:24px;border:1px solid #ddd;border-radius:0 0 8px 8px">'+
+      '<p style="margin:0 0 16px">Guten Tag,<br><br>ein neuer Beschaffungsantrag wartet auf Ihre Freigabe.</p>'+
+      '<table style="width:100%;border-collapse:collapse;background:#fff;border-radius:8px;border:1px solid #ddd">'+
+      tabellenZeile('Antrag-Nr.', '<strong>'+id+'</strong>')+
+      tabellenZeile('Datum', datum)+
+      tabellenZeile('Dringlichkeit', prioText)+
+      tabellenZeile('Segment', aktivesSegment.label)+
+      tabellenZeile('Artikel', '<strong>'+artikel+'</strong>')+
+      tabellenZeile('Menge', menge+' '+einheit)+
+      (preis?tabellenZeile('Preis (ca.)', 'CHF '+parseFloat(preis).toFixed(2)):'')+
+      (lieferant?tabellenZeile('Lieferant', lieferant):'')+
+      tabellenZeile('Begründung', begruendung)+
+      tabellenZeile('Antragsteller', name+(standort?' | '+standort:'')+(email?'<br><small>'+email+'</small>':''), true)+
+      '</table>'+
+      '<div style="text-align:center;margin:28px 0">'+
+      '<a href="'+freigabeLink+'" style="background:#CC0000;color:#fff;text-decoration:none;padding:14px 36px;border-radius:8px;font-size:16px;font-weight:700;display:inline-block">👉 &nbsp;Antrag jetzt freigeben</a>'+
+      '</div>'+
+      '<p style="font-size:12px;color:#999;text-align:center">Falls der Button nicht funktioniert:<br>'+
+      '<a href="'+freigabeLink+'" style="color:#CC0000;word-break:break-all">'+freigabeLink+'</a></p>'+
+      '</div></div>';
+
+    // ── E-Mail an ANTRAGSTELLER (nur Eingangsbestätigung, KEIN Button) ──
+    var subjAntragsteller = '[Eingang] Ihr Beschaffungsantrag '+id+' – '+artikel;
+    var htmlAntragsteller =
+      '<div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto">'+
+      '<div style="background:#111;padding:16px 24px;border-radius:8px 8px 0 0">'+
+      '<h2 style="color:#fff;margin:0;font-size:18px">📋 Danko – Beschaffungsantrag</h2></div>'+
+      '<div style="background:#f5f5f5;padding:24px;border:1px solid #ddd;border-radius:0 0 8px 8px">'+
+      '<div style="background:#1B3A6B;color:#fff;border-radius:8px;padding:18px 24px;text-align:center;margin-bottom:24px">'+
+      '<div style="font-size:32px;margin-bottom:6px">📬</div>'+
+      '<div style="font-size:18px;font-weight:700">Ihr Antrag wurde eingereicht</div>'+
+      '<div style="font-size:13px;opacity:.8;margin-top:4px">Sie erhalten eine Rückmeldung sobald der Antrag geprüft wurde</div>'+
+      '</div>'+
+      '<table style="width:100%;border-collapse:collapse;background:#fff;border-radius:8px;border:1px solid #ddd">'+
+      tabellenZeile('Antrag-Nr.', '<strong>'+id+'</strong>')+
+      tabellenZeile('Artikel', artikel+' ('+menge+' '+einheit+')')+
+      tabellenZeile('Dringlichkeit', prioText)+
+      tabellenZeile('Segment / Freigeber', aktivesSegment.label, true)+
+      '</table>'+
+      '<p style="margin-top:20px;font-size:13px;color:#666;text-align:center">Freundliche Grüsse<br><strong>Danko Beschaffungssystem</strong></p>'+
+      '</div></div>';
+
+    var btn = document.getElementById('btn-absenden');
+    btn.disabled = true;
+    btn.textContent = '⏳  Wird gesendet…';
+
+    // Erst an Freigeber, dann separat an Antragsteller
+    emailSend(aktivesSegment.email, subjFreigeber, htmlFreigeber)
+    .then(function(){
+      if(email){
+        return emailSend(email, subjAntragsteller, htmlAntragsteller);
+      }
+    })
+    .then(function(){
+      show('view-sent');
+      document.getElementById('sent-details').innerHTML =
+        '<strong>Antrag-Nr.:</strong> '+id+'<br>'+
+        '<strong>Segment:</strong> '+aktivesSegment.icon+' '+aktivesSegment.label+'<br>'+
+        '<strong>Artikel:</strong> '+artikel+' ('+menge+' '+einheit+')<br>'+
+        '<strong>Freigeber:</strong> '+aktivesSegment.email+'<br>'+
+        '<strong>Dringlichkeit:</strong> '+prioText;
+    })
+    .catch(function(err){
+      btn.disabled = false;
+      btn.textContent = '📨  Antrag absenden';
+      alert('Fehler beim Senden: '+JSON.stringify(err));
+    });
+  }
+
+  function loadFreigabeView(params){
+    try {
+      var d = JSON.parse(decodeURIComponent(atob(params.get('token'))));
+      antragData = d;
+      show('view-freigabe');
+      document.getElementById('freigabe-details').innerHTML =
+        '<strong>Antrag-Nr.:</strong> '+d.id+'<br>'+
+        '<strong>Datum:</strong> '+d.datum+'<br>'+
+        '<strong>Dringlichkeit:</strong> '+d.prioText+'<br>'+
+        '<strong>Segment:</strong> '+d.segment+'<br>'+
+        '<strong>Artikel:</strong> '+d.artikel+'<br>'+
+        '<strong>Menge:</strong> '+d.menge+' '+d.einheit+
+        (d.preis?'<br><strong>Preis (ca.):</strong> CHF '+parseFloat(d.preis).toFixed(2):'')+
+        (d.lieferant?'<br><strong>Lieferant:</strong> '+d.lieferant:'')+
+        '<br><strong>Begründung:</strong> '+d.begruendung+'<br>'+
+        '<strong>Antragsteller:</strong> '+d.name+
+        (d.standort?' | '+d.standort:'')+
+        (d.email?'<br><strong>E-Mail:</strong> '+d.email:'');
+    } catch(e) {
+      show('view-freigabe');
+      document.getElementById('freigabe-sub').textContent = '⚠️ Ungültiger Link.';
+      document.getElementById('freigabe-actions').style.display = 'none';
+    }
+  }
+
+  function showRejectArea(){
+    document.getElementById('rejection-area').style.display = 'block';
+    document.getElementById('reject-confirm').style.display = 'block';
+    document.getElementById('btn-ablehnen').style.display = 'none';
+  }
+
+  function freigabe(entscheidung){
+    var d = antragData;
+    var grund = v('rejection-reason');
+    var status = entscheidung==='genehmigt' ? '✅ Genehmigt' : '❌ Abgelehnt';
+    var pill = document.getElementById('freigabe-pill');
+    pill.textContent = status;
+    pill.className = 'status-pill '+(entscheidung==='genehmigt'?'pill-approved':'pill-rejected');
+    document.getElementById('freigabe-actions').style.display = 'none';
+    document.getElementById('freigabe-done').style.display = 'block';
+    document.getElementById('freigabe-done-msg').textContent =
+      entscheidung==='genehmigt'
+        ? 'Antrag genehmigt. Der Antragsteller wird per E-Mail informiert.'
+        : 'Antrag abgelehnt. Der Antragsteller wird per E-Mail informiert.';
+
+    // Antwort NUR an Antragsteller
+    if(d && d.email){
+      var entscheidungFarbe = entscheidung==='genehmigt' ? '#2A7A46' : '#CC0000';
+      var entscheidungIcon  = entscheidung==='genehmigt' ? '✅' : '❌';
+      var betreff = '['+status+'] Beschaffungsantrag '+d.id+' – '+d.artikel;
+      var antwortHtml =
+        '<div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto">'+
+        '<div style="background:#111;padding:16px 24px;border-radius:8px 8px 0 0">'+
+        '<h2 style="color:#fff;margin:0;font-size:18px">📋 Danko – Beschaffungsantrag</h2></div>'+
+        '<div style="background:#f5f5f5;padding:24px;border:1px solid #ddd;border-radius:0 0 8px 8px">'+
+        '<div style="background:'+entscheidungFarbe+';color:#fff;border-radius:8px;padding:18px 24px;text-align:center;margin-bottom:24px">'+
+        '<div style="font-size:36px;margin-bottom:6px">'+entscheidungIcon+'</div>'+
+        '<div style="font-size:20px;font-weight:700">Ihr Antrag wurde '+(entscheidung==='genehmigt'?'genehmigt!':'abgelehnt.')+'</div>'+
+        '</div>'+
+        '<table style="width:100%;border-collapse:collapse;background:#fff;border-radius:8px;border:1px solid #ddd">'+
+        tabellenZeile('Antrag-Nr.', d.id)+
+        tabellenZeile('Artikel', d.artikel+' ('+d.menge+' '+d.einheit+')')+
+        tabellenZeile('Segment', d.segment)+
+        (grund?tabellenZeile('Ablehnungsgrund', '<span style="color:#CC0000">'+grund+'</span>', true):tabellenZeile('Entscheid', status, true))+
+        '</table>'+
+        '<p style="margin-top:20px;font-size:13px;color:#666;text-align:center">Bei Fragen wenden Sie sich an Ihren Vorgesetzten.<br><br>Freundliche Grüsse<br><strong>Danko Beschaffungssystem</strong></p>'+
+        '</div></div>';
+
+      emailSend(d.email, betreff, antwortHtml);
+    }
+  }
+
+  function show(viewId){
+    ['view-form','view-sent','view-freigabe'].forEach(function(id){
+      var el=document.getElementById(id);
+      if(el) el.style.display = id===viewId?'block':'none';
+    });
+  }
+
+  function neuerAntrag(){ window.location.href = BASE_URL; }
+  init();
+</script>
+</body>
+</html>
